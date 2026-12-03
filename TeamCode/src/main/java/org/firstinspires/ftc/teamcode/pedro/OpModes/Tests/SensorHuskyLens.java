@@ -129,6 +129,8 @@ public class SensorHuskyLens extends LinearOpMode {
             }
             rateLimit.reset();
 
+
+
             /*
              * All algorithms, except for LINE_TRACKING, return a list of Blocks where a
              * Block represents the outline of a recognized object along with its ID number.
@@ -142,6 +144,8 @@ public class SensorHuskyLens extends LinearOpMode {
             telemetry.addData("Block count", blocks.length);
             for (int i = 0; i < blocks.length; i++) {
                 telemetry.addData("Block", blocks[i].toString());
+                if (blocks[i].id == 1) {
+                }
                 /*
                  * Here inside the FOR loop, you could save or evaluate specific info for the currently recognized Bounding Box:
                  * - blocks[i].width and blocks[i].height   (size of box, in pixels)
@@ -152,8 +156,8 @@ public class SensorHuskyLens extends LinearOpMode {
                  * These values have Java type int (integer).
                  */
             }
+            }
 
             telemetry.update();
         }
     }
-}

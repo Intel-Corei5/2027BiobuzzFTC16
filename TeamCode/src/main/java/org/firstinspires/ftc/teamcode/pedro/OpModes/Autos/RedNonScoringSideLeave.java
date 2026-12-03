@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.pedro.OpModes.Autos;
 
+import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -9,6 +10,7 @@ import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -23,9 +25,9 @@ public class RedNonScoringSideLeave extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(59.3035, 132.4319, 270);
-    private final Pose toPark = poseFactory.of(9.751, 104.6394, 360);
-    private final Pose toParkControl1 = poseFactory.of(50.7543, 99.2274, 0);
+    private final Pose start = poseFactory.of(59.6706, 132.799, 90);
+    private final Pose toPark = poseFactory.of(9.2004, 116.5687, 0);
+    private final Pose toParkControl1 = poseFactory.of(44.1853, 113.4153, 0);
 
     // Autonomous routine
     public Command autoRoutine() {

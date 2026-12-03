@@ -25,9 +25,9 @@ public class BlueNonScoringSideLeave extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(79.6751, 7.2659, 90);
-    private final Pose toPark = poseFactory.of(131.9805, 25.7224, 180);
-    private final Pose toParkControl1 = poseFactory.of(89.3766, 33.543, 0);
+    private final Pose start = poseFactory.of(81.8774, 7.6329, 90);
+    private final Pose toPark = poseFactory.of(132.4118, 25.1459, 180);
+    private final Pose toParkControl1 = poseFactory.of(99.7854, 31.25, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -67,3 +67,4 @@ public class BlueNonScoringSideLeave extends LinearOpMode {
         return Paths.curve(start, toParkControl1, toPark).linear(start, toPark);
     }
 }
+

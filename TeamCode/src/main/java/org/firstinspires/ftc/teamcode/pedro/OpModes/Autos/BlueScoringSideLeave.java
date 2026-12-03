@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.pedro.OpModes.Autos;
 
+import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -9,6 +10,7 @@ import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -20,10 +22,12 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class BlueScoringSideLeave extends LinearOpMode {
 
     private Follower follower;
+
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(80.7763, 132.799, 270);
-    private final Pose toPark = poseFactory.of(130.5123, 34.5318, -180);
+    private final Pose start = poseFactory.of(83.5292, 132.9825, 90);
+    private final Pose toPark = poseFactory.of(131.9805, 44.9929, 180);
+    private final Pose toParkControl1 = poseFactory.of(123.6038, 96.0053, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -60,7 +64,6 @@ public class BlueScoringSideLeave extends LinearOpMode {
     }
 
     public Path toPark() {
-        return Paths.line(start, toPark).linear(start, toPark);
+        return Paths.curve(start, toParkControl1, toPark).linear(start, toPark);
     }
 }
-

@@ -38,9 +38,8 @@ public class AutoTest extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                follow(follower, startToScore()),
                 Shooter.autoPollen(hardwareMap.get(DcMotorEx.class, "pollenShooter"), hardwareMap.get(Servo.class, "pollenGate"),
-                        0,1,1650, shotTimer,2 )
+                        1,0,1650, shotTimer,10)
         );
     }
 

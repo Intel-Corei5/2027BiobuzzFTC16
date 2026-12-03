@@ -3,35 +3,29 @@
 package org.firstinspires.ftc.teamcode.pedro.OpModes.Tests;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.Servo;
 
 @TeleOp(name = "MotorTest", group = "Test")
 public class MotorTest extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        //Servo Servo = hardwareMap.get(Servo.class, "Servo");
-        DcMotorEx test = hardwareMap.get(DcMotorEx.class, "pollenShooter");
-        //DcMotorEx test2 = hardwareMap.get(DcMotorEx.class, "test2");
-        test.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-       // test2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        test.setDirection(DcMotorSimple.Direction.FORWARD);
-        //test2.setDirection(DcMotorSimple.Direction.REVERSE);
-        test.setVelocityPIDFCoefficients(1.29003937,0.129003937,0,12.900393701);
+        Servo test;
+        test = hardwareMap.get(Servo.class, "pollenGate");
+        double targetVelocityPollen = 1600;
 
 
         waitForStart();
 
         while(opModeIsActive()) {
-            double postition;
-            double velocity = 1500;
 
+            test.setPosition(1);
 
-            test.setVelocity(1500);
-
-            telemetry.addData("wut", test.getVelocity());
+            telemetry.addData("wut", test.getPosition());
             telemetry.update();
         }
 

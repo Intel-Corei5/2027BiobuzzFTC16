@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode.pedro.OpModes.Autos;
 
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
-
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -25,25 +24,22 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous(name = "BlueScoringSideScoreOncePark", group = "Autonomous")
 public class BlueScoringSideScoreOncePark extends LinearOpMode {
-
     private Follower follower;
     private ElapsedTime shotTimer = new ElapsedTime();
-
-
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(83.7127, 134.4507, 270);
-    private final Pose toScore = poseFactory.of(84.2633, 109.9617, 270);
-    private final Pose toParkStart = poseFactory.of(84.2633, 109.9617, 270);
-    private final Pose toPark = poseFactory.of(131.9266, 44.555, 180);
-    private final Pose toParkControl1 = poseFactory.of(124.2618, 121.534, 0);
+    private final Pose start = poseFactory.of(81.8774, 132.9825, 270);
+    private final Pose toScore = poseFactory.of(81.6939, 105, 270);
+    private final Pose toParkStart = poseFactory.of(81.6939, 112.1641, 270);
+    private final Pose toPark = poseFactory.of(132.0435, 45.0839, 180);
+    private final Pose toParkControl1 = poseFactory.of(121.4839, 109.8325, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
                 follow(follower, toScore()),
                 Shooter.autoPollen(hardwareMap.get(DcMotorEx.class, "pollenShooter"), hardwareMap.get(Servo.class, "pollenGate"),
-                        0,1,1650, shotTimer,2),
+                        1,0,1600, shotTimer,10),
                 follow(follower, toPark())
         );
     }
@@ -72,15 +68,15 @@ public class BlueScoringSideScoreOncePark extends LinearOpMode {
             }
 
             telemetry.update();
+            }
+        }
+
+        public Path toScore() {
+            return Paths.line(start, toScore).linear(start, toScore);
+        }
+
+        public Path toPark() {
+            return Paths.curve(toParkStart, toParkControl1, toPark).linear(toParkStart, toPark);
         }
     }
-
-    public Path toScore() {
-        return Paths.line(start, toScore).linear(start, toScore);
-    }
-
-    public Path toPark() {
-        return Paths.curve(toParkStart, toParkControl1, toPark).linear(toParkStart, toPark);
-    }
-}
 

@@ -19,30 +19,30 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.pedro.subsystem.Shooter;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.pedro.subsystem.Shooter;
 
-@Autonomous(name = "RedScoringSideScoreOncePark-+", group = "Autonomous")
+@Autonomous(name = "RedScoringSideScoreOncePark", group = "Autonomous")
 public class RedScoringSideScoreOncePark extends LinearOpMode {
 
     private Follower follower;
+
+    private final PoseFactory poseFactory = PoseFactory.degrees();
     private ElapsedTime shotTimer = new ElapsedTime();
 
 
-    private final PoseFactory poseFactory = PoseFactory.degrees();
-
-    private final Pose start = poseFactory.of(55.2659, 7.6329, 90);
-    private final Pose toScore = poseFactory.of(55.0824, 31.2283, 90);
-    private final Pose toParkStart = poseFactory.of(55.0824, 31.2283, 90);
-    private final Pose toPark = poseFactory.of(9.4523, 98.1182, 0);
-    private final Pose toParkControl1 = poseFactory.of(12.4821, 22.4228, 0);
+    private final Pose start = poseFactory.of(56, 8, 90);
+    private final Pose toScore = poseFactory.of(56, 25, 90);
+    private final Pose toParkStart = poseFactory.of(56, 27.5577, 90);
+    private final Pose toPark = poseFactory.of(9.3737, 96.1356, 0);
+    private final Pose toParkControl1 = poseFactory.of(18.435, 31.9587, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
                 follow(follower, toScore()),
                 Shooter.autoPollen(hardwareMap.get(DcMotorEx.class, "pollenShooter"), hardwareMap.get(Servo.class, "pollenGate"),
-                        0,1,1650, shotTimer,2),
+                        1,0,1600, shotTimer,10),
                 follow(follower, toPark())
         );
     }
@@ -82,5 +82,4 @@ public class RedScoringSideScoreOncePark extends LinearOpMode {
         return Paths.curve(toParkStart, toParkControl1, toPark).linear(toParkStart, toPark);
     }
 }
-
 

@@ -1,21 +1,24 @@
 package org.firstinspires.ftc.teamcode.pedro.OpModes.Autos;
 
-
-import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.groups.Groups.sequential;
-import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
-import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
-import org.firstinspires.ftc.teamcode.pedro.Constants;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.*;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-@Autonomous(name = "AutoPath", group = "Autonomous")
+import org.firstinspires.ftc.teamcode.pedro.Constants;
+
+@Autonomous(name = "RedScoringSideLeave", group = "Autonomous")
 public class RedScoringSideLeave extends LinearOpMode {
 
     private Follower follower;
@@ -23,7 +26,8 @@ public class RedScoringSideLeave extends LinearOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(56, 8, 90);
-    private final Pose toPark = poseFactory.of(9.3839, 96.7477, 360);
+    private final Pose toPark = poseFactory.of(9.5368, 96.4162, 0);
+    private final Pose toParkControl1 = poseFactory.of(26.1598, 44.8407, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -60,7 +64,8 @@ public class RedScoringSideLeave extends LinearOpMode {
     }
 
     public Path toPark() {
-        return Paths.line(start, toPark).linear(start, toPark);
+        return Paths.curve(start, toParkControl1, toPark).linear(start, toPark);
     }
 }
+
 
