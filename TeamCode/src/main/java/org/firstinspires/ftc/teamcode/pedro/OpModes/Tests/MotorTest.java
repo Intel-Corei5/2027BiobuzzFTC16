@@ -14,8 +14,12 @@ public class MotorTest extends LinearOpMode {
 
     @Override
     public void runOpMode() {
-        Servo test;
-        test = hardwareMap.get(Servo.class, "pollenGate");
+        DcMotorEx test;
+        DcMotorEx test2;
+        DcMotorEx test3;
+        test = hardwareMap.get(DcMotorEx.class, "pollenShooter1");
+        test2 = hardwareMap.get(DcMotorEx.class, "pollenShooter2");
+        test3 = hardwareMap.get(DcMotorEx.class, "backShooter");
         double targetVelocityPollen = 1600;
 
 
@@ -23,9 +27,8 @@ public class MotorTest extends LinearOpMode {
 
         while(opModeIsActive()) {
 
-            test.setPosition(1);
 
-            telemetry.addData("wut", test.getPosition());
+
             telemetry.update();
         }
 
