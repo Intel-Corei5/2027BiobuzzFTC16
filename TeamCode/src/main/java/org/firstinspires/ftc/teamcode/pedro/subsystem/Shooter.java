@@ -20,72 +20,33 @@ import com.qualcomm.hardware.dfrobot.HuskyLens;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public class Shooter {
-
-    //Servo NecterServo;
-    private Servo PollenServo;
-    //DcMotorEx NecterMotor;
-    private DcMotorEx PollenMotor;
+    private Servo RightPollenGate ;
+    private Servo LeftPollenGate;
+    private DcMotorEx RightPollenMotor;
+    private DcMotorEx LeftPollenMotor;
     private CRServo armLeft;
-    //private double necterGateClosed = 1;
-    //private double necterGateOpened = 0;
     private double pollenGateClosed = 1;
     private double pollenGateOpened = 0;
     private double targetVelocityPollen = 1600;
-    //private double targetVelocityNecter = 1725;
     private double currentVelocity;
     private ElapsedTime shotTimer = new ElapsedTime();
     private double shotSeconds;
-
     private HuskyLens huskyLens;
 
 
 
     public Shooter(HardwareMap hardwareMap) {
         huskyLens = hardwareMap.get(HuskyLens.class, "huskylens");
-        PollenMotor = hardwareMap.get(DcMotorEx.class, "pollenShooter");
-        PollenServo = hardwareMap.get(Servo.class, "pollenGate");
+        RightPollenMotor = hardwareMap.get(DcMotorEx.class, "pollenShooter1");
+        LeftPollenMotor = hardwareMap.get(DcMotorEx.class, "pollenShooter2");
         armLeft  = hardwareMap.get(CRServo.class, "intakeArmLeft");
-        PIDFCoefficients pidfpollenCoeffeciants = new PIDFCoefficients(27, 0, 0, 13);
-        PIDFCoefficients pidfNecterCoeffeciants = new PIDFCoefficients(1.33199187, 0.133199187, 0, 13.319918699);
-        PollenServo.setPosition(pollenGateClosed);
-        PollenMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        armLeft.setDirection(DcMotorSimple.Direction.REVERSE);
-        PollenMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,pidfpollenCoeffeciants);
-
-    }
-
-
-    //public void rapidNecter(Gamepad gamepad) {
-
-        //NecterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-        //if (gamepad.right_trigger_pressed) {
-            //NecterMotor.setVelocity(targetVelocityNecter);
-
-           // if (NecterMotor.getVelocity() >= targetVelocityNecter) {
-               // NecterServo.setPosition(necterGateOpened);
-            //}
-
-       // } else {
-           // NecterServo.setPosition(necterGateClosed);
-            //NecterMotor.setVelocity(0);
-        //}
-   // }
-
-
-    public void rapidPollen(Gamepad gamepad) {
-        if (gamepad.left_trigger_pressed) {
-            PollenMotor.setVelocity(targetVelocityPollen);
-
-            if (PollenMotor.getVelocity() >= targetVelocityPollen) {
-                PollenServo.setPosition(pollenGateOpened);
-            }
-        } else {
-            PollenServo.setPosition(pollenGateClosed);
-            PollenMotor.setVelocity(0);
-        }
+        RightPollenGate = hardwareMap.get(Servo.class, "RightPollenGate");
+        //LeftPollenGate =
 
 
     }
+
+
 
     public void powerHandling(Gamepad gamepad) {
         if (gamepad.left_bumper) {
@@ -104,11 +65,6 @@ public class Shooter {
             armLeft.setPower(-1);
         }
     }
-    public void telemetry(){
-        telemetry.addData("Velocity",PollenMotor.getVelocity());
-    }
-
-
 
     public static Command autoPollen(DcMotorEx PollenMotor, Servo PollenServo, double pollenGateClosed, double pollenGateOpened, double targetVelocityPollen,  ElapsedTime shotTimer, double shotSeconds) {
 

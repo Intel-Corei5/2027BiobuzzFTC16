@@ -12,22 +12,23 @@ import com.qualcomm.robotcore.hardware.Servo;
 @TeleOp(name = "MotorTest", group = "Test")
 public class MotorTest extends LinearOpMode {
 
+    private DcMotorEx test4;
+
     @Override
     public void runOpMode() {
-        DcMotorEx test;
-        DcMotorEx test2;
-        DcMotorEx test3;
-        test = hardwareMap.get(DcMotorEx.class, "pollenShooter1");
-        test2 = hardwareMap.get(DcMotorEx.class, "pollenShooter2");
-        test3 = hardwareMap.get(DcMotorEx.class, "backShooter");
-        double targetVelocityPollen = 1600;
+
+
+        test4 = hardwareMap.get(DcMotorEx.class, "intake");
+        test4.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
 
         waitForStart();
 
         while(opModeIsActive()) {
 
-
+            if(gamepad1.a){
+                test4.setVelocity(1000);
+            }
 
             telemetry.update();
         }

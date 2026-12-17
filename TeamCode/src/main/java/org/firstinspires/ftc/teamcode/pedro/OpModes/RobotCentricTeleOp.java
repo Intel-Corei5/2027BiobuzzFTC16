@@ -41,7 +41,6 @@ public class RobotCentricTeleOp extends OpMode {
         follower.update();
         Shooter.arm(gamepad2);
         Intake.intake(gamepad2);
-        Shooter.rapidPollen(gamepad2);
 
     }
 }

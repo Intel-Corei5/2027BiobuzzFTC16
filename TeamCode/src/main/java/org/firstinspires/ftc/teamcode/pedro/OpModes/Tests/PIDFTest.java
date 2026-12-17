@@ -12,7 +12,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class PIDFTest extends OpMode {
 
     public DcMotorEx flywheelMotor;
-    public Servo gate;
+    public DcMotorEx flywheelMotor2;
+    public DcMotorEx backShooter;
     public double highVelocity = 1600;
     public double lowVelocity = 900;
     double currentTargetVelocity = highVelocity;
@@ -23,12 +24,19 @@ public class PIDFTest extends OpMode {
 
     @Override
     public void init() {
-        flywheelMotor = hardwareMap.get(DcMotorEx.class,"pollenShooter");
-        gate = hardwareMap.get(Servo.class, "pollenGate");
+        flywheelMotor = hardwareMap.get(DcMotorEx.class,"pollenShooter1");
+        flywheelMotor2 = hardwareMap.get(DcMotorEx.class,"pollenShooter2");
+        backShooter = hardwareMap.get(DcMotorEx.class, "backShooter");
+        backShooter.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        backShooter.setDirection(DcMotorSimple.Direction.REVERSE);
+        flywheelMotor2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        flywheelMotor2.setDirection(DcMotorSimple.Direction.FORWARD);
         flywheelMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        flywheelMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+        flywheelMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
         flywheelMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
+        flywheelMotor2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
+        backShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
         telemetry.addLine("Init Complete");
 
 
@@ -61,16 +69,21 @@ public class PIDFTest extends OpMode {
         }
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
         flywheelMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
+        flywheelMotor2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
+        backShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
         flywheelMotor.setVelocity(currentTargetVelocity);
+        flywheelMotor2.setVelocity(currentTargetVelocity);
+        backShooter.setVelocity(currentTargetVelocity);
 
         double currentVelocity = flywheelMotor.getVelocity();
         double errror = currentTargetVelocity - currentVelocity;
 
-        gate.setPosition(0);
 
         telemetry.addData("TargetVelocity", currentTargetVelocity);
         telemetry.addData("CurrentVelocity","%.2f", currentVelocity);
+        telemetry.addData("CurrentMotor1",flywheelMotor.getVelocity() );
+        telemetry.addData("CurrentMotor2", flywheelMotor2);
         telemetry.addData("Error", "%.2f", errror);
         telemetry.addLine("--------------------------------------------");
         telemetry.addData("Tuning P", "%.4f (D-Pad U/D", P);
